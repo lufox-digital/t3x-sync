@@ -1,0 +1,1 @@
+- The extension icon and the module group icon, which nr_textdb shares, show the Lufox head on the blue Lufox tile `#2563EB` instead of the Netresearch logo in teal. The group icon's title is "Lufox Digital GmbH".

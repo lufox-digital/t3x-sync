@@ -35,8 +35,7 @@ use function is_array;
 final class ModuleGroupIconTest extends TestCase
 {
     /**
-     * The same hash is pinned in nr_textdb (main and TYPO3_13) and
-     * universal_messenger 3.x.
+     * The same hash is pinned in nr_textdb on its TYPO3-13 branch.
      */
     private const MODULE_GROUP_SVG_SHA256 = '0b5601b2e8a8065561aa5fb408985b19361b5f3051016f10f4558db16df7e8db';
 

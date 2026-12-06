@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 use TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider;
 
-// The Netresearch module group is shared: on 13.4, nr_textdb 3.x and
+// The Lufox module group is shared: on 13.4, nr_textdb 3.x and
 // universal_messenger 2.x register the same identifier, and the extension
 // loaded last wins; Composer loads both after nr_sync. nr_textdb ships
 // ModuleGroup.svg with identical bytes from its TYPO3_13 branch on: the

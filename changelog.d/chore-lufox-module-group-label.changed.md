@@ -1,0 +1,1 @@
+- The backend module group that nr_sync shares with nr_textdb 3.x is labelled "Lufox" instead of "Netresearch". Its identifier `netresearch_module` and the module paths stay unchanged, so group permissions and bookmarks keep working.

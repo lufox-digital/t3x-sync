@@ -13,7 +13,7 @@ Static resources of the `nr_sync` backend extension: Fluid templates and partial
 ## Setup & environment
 - No build/preprocessing step — files are shipped as-is (no bundler, no SCSS pipeline)
 - Templates are rendered by the backend module controllers in `../Classes/Controller/`
-- Translations: `en` is the source language. The other `*.locallang*.xlf` files are edited by hand in this repository; most were added by hand in commit 991e17b8. The repository has no `crowdin.yml` and no Crowdin workflow, and the last Crowdin pull request (#8) targets `locallang_module.xlf`, a file name the extension no longer has
+- Translations: `en` is the source language. The other `*.locallang*.xlf` files are edited by hand in this repository; most were added by hand in commit 991e17b8. The repository has no `crowdin.yml` and no Crowdin workflow; the last Crowdin pull request, #8, was opened in November 2022
 <!-- AGENTS-GENERATED:END setup -->
 
 <!-- AGENTS-GENERATED:START structure -->

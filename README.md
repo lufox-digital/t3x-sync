@@ -3,7 +3,6 @@
 [![Latest version](https://img.shields.io/github/v/release/lufox-digital/t3x-sync?sort=semver)](https://github.com/lufox-digital/t3x-sync/releases/latest)
 [![License](https://img.shields.io/github/license/lufox-digital/t3x-sync)](https://github.com/lufox-digital/t3x-sync/blob/master/LICENSE)
 [![CI](https://github.com/lufox-digital/t3x-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/lufox-digital/t3x-sync/actions/workflows/ci.yml)
-[![Crowdin](https://badges.crowdin.net/typo3-extension-nr-sync/localized.svg)](https://crowdin.com/project/typo3-extension-nr-sync)
 
 # Content Synchronization for TYPO3
 

@@ -1,0 +1,1 @@
+- `Resources/AGENTS.md` states that the non-English XLIFF files are edited by hand in this repository, with English as the source, instead of saying they come from Crowdin and must not be edited by hand. The README no longer shows the Crowdin badge, and the repository no longer sends push and pull request events to Crowdin.

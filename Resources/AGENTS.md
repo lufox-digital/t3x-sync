@@ -1,19 +1,19 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
-<!-- Managed by agent: keep sections and order; edit content, not structure. Last updated: 2026-08-19 -->
+<!-- Managed by agent: keep sections and order; edit content, not structure. Last updated: 2026-12-06 -->
 
 # AGENTS.md — Resources
 
 <!-- AGENTS-GENERATED:START overview -->
 ## Overview
-Static resources of the `nr_sync` backend extension: Fluid templates and partials for the sync backend modules, XLIFF translations (Crowdin-managed), CSS, and SVG icons.
+Static resources of the `nr_sync` backend extension: Fluid templates and partials for the sync backend modules, XLIFF translations (English source, other locales maintained by hand), CSS, and SVG icons.
 <!-- AGENTS-GENERATED:END overview -->
 
 <!-- AGENTS-GENERATED:START setup -->
 ## Setup & environment
 - No build/preprocessing step — files are shipped as-is (no bundler, no SCSS pipeline)
 - Templates are rendered by the backend module controllers in `../Classes/Controller/`
-- Translations: `en` is the source language; other `*.locallang*.xlf` files come from Crowdin (project `typo3-extension-nr-sync`) — do not hand-edit non-English files
+- Translations: `en` is the source language. The other `*.locallang*.xlf` files are edited by hand in this repository; most were added by hand in commit 991e17b8. The repository has no `crowdin.yml` and no Crowdin workflow, and the last Crowdin pull request (#8) targets `locallang_module.xlf`, a file name the extension no longer has
 <!-- AGENTS-GENERATED:END setup -->
 
 <!-- AGENTS-GENERATED:START structure -->

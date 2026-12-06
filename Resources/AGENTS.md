@@ -41,7 +41,7 @@ Resources/
 ## Code style & conventions
 - Fluid: keep logic in controllers/ViewHelpers, not in templates
 - Reuse existing partials (`Private/Partials/`) before adding new markup
-- Translation keys: add to English `locallang*.xlf` only; reference via `LLL:EXT:nr_sync/Resources/Private/Language/…`
+- Translation keys: a new key goes into the English `locallang*.xlf` first; a translation of an existing key is added to the locale file by hand. Reference keys via `LLL:EXT:nr_sync/Resources/Private/Language/…`
 - SVG icons: registered in `../Configuration/Icons.php`
 <!-- AGENTS-GENERATED:END code-style -->
 
@@ -54,7 +54,7 @@ Resources/
 
 <!-- AGENTS-GENERATED:START checklist -->
 ## PR/commit checklist
-- [ ] New translation keys added to the English XLIFF source files only
+- [ ] New translation keys added to the English XLIFF source first; locale files carry only keys that exist in English
 - [ ] XLIFF files are valid XML
 - [ ] Templates keep logic-free (no business logic in Fluid)
 - [ ] No sensitive data in resources

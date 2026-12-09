@@ -48,7 +48,7 @@ Releases before the switch keep their original format below.
 
 - `TranslateViewHelper` substitutes only integer and string values of `data`. The placeholder of a value of another type stays in the label, instead of becoming "Array" with an "Array to string conversion" warning.
 
-- The sync modules check the types of request and module data: an `id` parameter that is an array selects page 0 instead of page 1, a `target` that is no string is converted like a cast instead of ending in a TypeError, module data entries that are no strings are ignored for the table list, the clear-cache entries and the dump file, and `ModifyMenuItemsEvent` receives only `MenuItem` objects.
+- The sync modules check the types of request and module data: an `id` parameter that is an array selects page 0 instead of page 1, a `target` that is no string is converted like a cast when it is a scalar and becomes `''` otherwise, instead of ending in a TypeError, module data entries that are no strings are ignored for the table list, the clear-cache entries and the dump file, and `ModifyMenuItemsEvent` receives only `MenuItem` objects.
 
 - A page that was deleted after it was put on the sync list is left out of the sync, instead of stopping the sync with a TypeError.
 
@@ -60,7 +60,7 @@ Releases before the switch keep their original format below.
 
 - A `lock` request for a target system the area does not know changes nothing, instead of stopping the request with a TypeError.
 
-- Mistyped values in the area configuration are normalised instead of ending in a TypeError: `name`, `description` and `id` are converted like a cast (`'5'` for `5`), `doctype` and `not_doctype` keep only integers and numeric strings (a `not_doctype` string excludes no doktype), `files_to_sync` keeps only strings, a list value that is no array gives an empty list, `systems` entries that are no array are skipped, and a system without `name`, `directory` or `url-path` gets `''` for them.
+- Mistyped values in the area configuration are normalised instead of ending in a TypeError: `name` and `description` are converted like a cast (`'5'` for `5`) and become `''` for a value that is no scalar, `id` becomes an integer (`0` for a value that is no scalar), `doctype` and `not_doctype` keep only integers and numeric strings (a `not_doctype` string excludes no doktype), `files_to_sync` keeps only strings, a list value that is no array gives an empty list, `system` entries that are no array are skipped, and a system without `name`, `directory` or `url-path` gets `''` for them.
 
 - The dump writes a NULL column value as SQL `NULL`, instead of stopping with a TypeError.
 

@@ -10,6 +10,26 @@ Releases before the switch keep their original format below.
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-09
+
+### Changed
+
+- References to reusable workflows, container images, Renovate presets and the GitHub API name the renamed organisation `lufox-digital`.
+
+- The extension icon is a blue Lufox tile `#2563EB` instead of a teal one. The module group icon, which nr_textdb shares, shows the white Lufox head on the blue tile, titled "Lufox Digital GmbH", instead of the Netresearch logo.
+
+- The backend module group that nr_sync shares with nr_textdb 3.x is labelled "Lufox" instead of "Netresearch". Its identifier `netresearch_module` and the module paths stay unchanged, so group permissions and bookmarks keep working. TYPO3 13.4 keeps the group definition of the extension that loads last, so an installation with nr_textdb 3.0.0 can still show "Netresearch" until it runs an nr_textdb release that carries the new label.
+
+- The `@author` and `@see` lines in the file headers of the unit tests name `lufox.de`.
+
+- `scripts/verify-harness.sh` is re-synced with `verify-harness.sh` from agent-harness-skill v1.11.2. The CaptainHook check reads `composer.json` as JSON and counts a permitted `captainhook/hook-installer` unless `composer.lock` or the installed-package list lacks it, the platform comes from `PLATFORM`, then from the CI variables (`GITHUB_ACTIONS`, `GITLAB_CI`), then from the origin remote's host, then from the CI configuration in the repository, and is GitHub when none of these names one, and the shipped-checkpoint check finds the runner in GitLab `include: local` files and `.gitea/workflows` but not in comments.
+
+- `scripts/verify-harness.sh` is re-synced with the agent-harness skill's current `verify-harness.sh`. Level 3 now also reports a missing `.harness/checkpoints.yml` (a warning, or a failure when a CI job runs `run-shipped-checkpoints`) and counts an enabled `captainhook/hook-installer` plugin as git-hook auto-setup.
+
+- `Resources/AGENTS.md` states that the non-English XLIFF files are edited by hand in this repository, with English as the source, instead of saying they come from Crowdin and must not be edited by hand. The README no longer shows the Crowdin badge, and the repository no longer sends push and pull request events to Crowdin.
+
+- `ext_emconf.php` names the company Lufox Digital GmbH in `author_company` and gives the authors' `lufox.de` addresses in `author_email`; `composer.json` lists the individual authors Sebastian Mendel and Rico Sonntag with `lufox.de` email addresses and `https://www.lufox.de/` as homepage. Before, `ext_emconf.php` named Netresearch DTT GmbH, and both files used `netresearch.de` addresses.
+
 # 2.0.0
 
 ## BREAKING

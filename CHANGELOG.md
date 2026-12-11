@@ -10,6 +10,64 @@ Releases before the switch keep their original format below.
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-09
+
+### Changed
+
+- References to reusable workflows, container images, Renovate presets and the GitHub API name the renamed organisation `lufox-digital`.
+
+- The extension icon is a blue Lufox tile `#2563EB` instead of a teal one. The module group icon, which nr_textdb shares, shows the white Lufox head on the blue tile, titled "Lufox Digital GmbH", instead of the Netresearch logo.
+
+- The backend module group that nr_sync shares with nr_textdb 3.x is labelled "Lufox" instead of "Netresearch". Its identifier `netresearch_module` and the module paths stay unchanged, so group permissions and bookmarks keep working. TYPO3 13.4 keeps the group definition of the extension that loads last, so an installation with nr_textdb 3.0.0 can still show "Netresearch" until it runs an nr_textdb release that carries the new label.
+
+- The `@author` and `@see` lines in the file headers of the unit tests name `lufox.de`.
+
+- `scripts/verify-harness.sh` is re-synced with `verify-harness.sh` from agent-harness-skill v1.11.2. The CaptainHook check reads `composer.json` as JSON and counts a permitted `captainhook/hook-installer` unless `composer.lock` or the installed-package list lacks it, the platform comes from `PLATFORM`, then from the CI variables (`GITHUB_ACTIONS`, `GITLAB_CI`), then from the origin remote's host, then from the CI configuration in the repository, and is GitHub when none of these names one, and the shipped-checkpoint check finds the runner in GitLab `include: local` files and `.gitea/workflows` but not in comments.
+
+- `scripts/verify-harness.sh` is re-synced with the agent-harness skill's current `verify-harness.sh`. Level 3 now also reports a missing `.harness/checkpoints.yml` (a warning, or a failure when a CI job runs `run-shipped-checkpoints`) and counts an enabled `captainhook/hook-installer` plugin as git-hook auto-setup.
+
+- `Resources/AGENTS.md` states that the non-English XLIFF files are edited by hand in this repository, with English as the source, instead of saying they come from Crowdin and must not be edited by hand. The README no longer shows the Crowdin badge, and the repository no longer sends push and pull request events to Crowdin.
+
+- `ext_emconf.php` names the company Lufox Digital GmbH in `author_company` and gives the authors' `lufox.de` addresses in `author_email`; `composer.json` lists the individual authors Sebastian Mendel and Rico Sonntag with `lufox.de` email addresses and `https://www.lufox.de/` as homepage. Before, `ext_emconf.php` named Netresearch DTT GmbH, and both files used `netresearch.de` addresses.
+
+- The extension title is "Content Synchronization": `ext_emconf.php` names it as `title` instead of "Netresearch - TYPO3 synchronization", and the `composer.json` description, from which TER and TYPO3 v14 take the name, starts with "Content Synchronization - ". The description in both files reads "Backend module that synchronizes content from a production system to one or more target systems."
+
+### Fixed
+
+- The sync module lock message is empty when the extension configuration sets no `syncModuleLockedMessage`, instead of failing with a TypeError.
+
+- A sync without URLs finishes without writing a URL file, instead of stopping with "count(): Argument #1 must be of type Countable|array, null given".
+
+- `FlashMessageTrait::addMessage()` accepts an integer severity, as its signature says, instead of failing with a TypeError; an integer that is no severity raises a ValueError.
+
+- `StorageService::getDefaultStorage()` throws a RuntimeException (code 1760900001) that names the cause when neither the configured storage nor TYPO3's default storage exists, instead of failing with a TypeError.
+
+- The clear-cache service and the sync import scheduler task log through a NullLogger when they have no logger (created outside the DI container, or a task restored from the scheduler), instead of stopping with "Call to a member function debug() on null".
+
+- The additional fields of the sync import scheduler task store `''` for a path field missing from the submitted form, instead of failing with a TypeError.
+
+- `TranslateViewHelper` substitutes only integer and string values of `data`. The placeholder of a value of another type stays in the label, instead of becoming "Array" with an "Array to string conversion" warning.
+
+- The sync modules check the types of request and module data: an `id` parameter that is an array selects page 0 instead of page 1, a `target` that is no string is converted like a cast when it is a scalar and becomes `''` otherwise, instead of ending in a TypeError, module data entries that are no strings are ignored for the table list, the clear-cache entries and the dump file, and `ModifyMenuItemsEvent` receives only `MenuItem` objects.
+
+- A page that was deleted after it was put on the sync list is left out of the sync, instead of stopping the sync with a TypeError.
+
+- Removing an entry from the sync list without a `delete` entry, or for an area the list does not hold, changes nothing, instead of failing with a TypeError or a warning.
+
+- The sync list keeps only scalar values with string keys per entry; nested arrays from the session or the form are no longer stored.
+
+- A TCA control field whose value is no string is ignored, so no DELETE condition is built for it, instead of failing with a TypeError. A `tstamp` control field that is no string makes the table count as one without a timestamp field.
+
+- A `lock` request for a target system the area does not know changes nothing, instead of stopping the request with a TypeError.
+
+- Mistyped values in the area configuration are normalised instead of ending in a TypeError: `name` and `description` are converted like a cast (`'5'` for `5`) and become `''` for a value that is no scalar, `id` becomes an integer (`0` for a value that is no scalar), `doctype` and `not_doctype` keep only integers and numeric strings (a `not_doctype` string excludes no doktype), `files_to_sync` keeps only strings, a list value that is no array gives an empty list, `system` entries that are no array are skipped, and a system without `name`, `directory` or `url-path` gets `''` for them.
+
+- The dump writes a NULL column value as SQL `NULL`, instead of stopping with a TypeError.
+
+- A TCA `foreign_table` or `MM` value that is no string is ignored when the dump collects reference tables, instead of stopping the dump with "Illegal offset type" (an array) or adding a bogus reference table (an integer).
+
+- In the dump step, an `Error` that is not an `Exception` now propagates instead of being swallowed, and the step no longer returns from a `finally` block, which PHP 8.6 deprecates. A missing dump file is handled as before.
+
 # 2.0.0
 
 ## BREAKING

@@ -31,6 +31,7 @@ jobs:
     permissions:
       contents: read
     with:
+        runner-pin-test-php: "8.4"
         php-versions: '["8.2","8.3","8.4","8.5","8.6"]'
         typo3-versions: '["^13.4"]'
         # This extension has no functional tests. Without this the shared

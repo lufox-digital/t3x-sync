@@ -208,7 +208,7 @@ class BaseSyncModuleController implements ModuleInterface
      *
      * @return BaseSyncModuleController
      */
-    public function setModuleData(?ModuleData $moduleData): BaseSyncModuleController
+    public function setModuleData(?ModuleData $moduleData): self
     {
         $this->moduleData = $moduleData;
 

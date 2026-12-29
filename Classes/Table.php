@@ -198,7 +198,7 @@ class Table
         $instances = [];
 
         foreach ($tables as $table) {
-            $table = new Table($table, $dumpFile, $options);
+            $table = new self($table, $dumpFile, $options);
 
             $instances[] = $table;
             $table->writeDump();
